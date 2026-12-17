@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>your style — AI wardrobe</title>
+  <style>
+    :root{--bg:#f3f2ee;--panel:#fff;--ink:#171717;--muted:#777;--line:#deddd8;--accent:#1d1d1b;--soft:#ebeae5}
+    *{box-sizing:border-box} body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink)}
+    button,input,textarea,select{font:inherit} button{cursor:pointer}
+    .app{display:grid;grid-template-columns:220px 1fr;min-height:100vh}
+    aside{background:#fafafa;border-right:1px solid var(--line);padding:28px 20px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
+    .brand{font-family:Georgia,serif;font-size:25px;letter-spacing:-1px;margin-bottom:55px}.brand span{font-family:Arial;font-size:9px;text-transform:uppercase;letter-spacing:2px;display:block;margin-top:4px}
+    nav{display:grid;gap:6px} nav button{border:0;background:none;text-align:left;padding:11px 12px;border-radius:8px;color:#666}
+    nav button.active{background:#eae9e4;color:#111} nav button:hover{background:#efeee9}
+    .profile-mini{margin-top:auto;border-top:1px solid var(--line);padding-top:16px;display:flex;gap:10px;align-items:center}
+    .avatar{width:38px;height:38px;border-radius:50%;background:#c8c4bb;display:grid;place-items:center;font-weight:bold}
+    main{padding:34px 44px 70px;max-width:1500px;width:100%;margin:auto}
+    .topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:30px}.topbar h1{font-family:Georgia,serif;font-size:38px;font-weight:400;margin:0}
+    .top-actions{display:flex;gap:8px}.icon-btn,.primary,.secondary{border:1px solid var(--line);background:white;border-radius:8px;padding:10px 14px}
+    .primary{background:var(--accent);color:white;border-color:var(--accent)}.secondary{background:transparent}
+    .view{display:none}.view.active{display:block}
+    .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+    .card{background:white;border:1px solid var(--line);border-radius:12px;overflow:hidden}.card-media{height:260px;background:#dedbd3;position:relative;overflow:hidden}
+    .card-media img{width:100%;height:100%;object-fit:cover}.card-body{padding:14px}.card-title{font-weight:bold}.muted{color:var(--muted);font-size:13px}
+    .tag{display:inline-block;border:1px solid var(--line);border-radius:20px;padding:5px 9px;font-size:12px;margin:3px 3px 0 0}
+    .hero{background:#1b1b1a;color:white;border-radius:14px;padding:38px;display:grid;grid-template-columns:1.2fr .8fr;align-items:center;margin-bottom:28px}
+    .hero h2{font-family:Georgia,serif;font-size:47px;font-weight:400;margin:0 0 12px}.hero p{color:#bbb;max-width:520px}.hero-art{height:220px;background:linear-gradient(135deg,#444 0 20%,#b6b1a8 20% 55%,#292929 55%);border-radius:8px}
+    .section-head{display:flex;justify-content:space-between;align-items:end;margin:28px 0 14px}.section-head h2{font-family:Georgia,serif;font-size:26px;font-weight:400;margin:0}
+    .empty{grid-column:1/-1;text-align:center;padding:70px 20px;background:white;border:1px dashed #bbb;border-radius:12px}
+    .modal-backdrop{position:fixed;inset:0;background:#0008;display:none;align-items:center;justify-content:center;z-index:20}.modal-backdrop.open{display:flex}
+    .modal{background:white;border-radius:14px;width:min(560px,calc(100% - 30px));max-height:90vh;overflow:auto;padding:24px}.modal h2{font-family:Georgia,serif;font-weight:400}.form-grid{display:grid;gap:12px}
+    label{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:#666} input,textarea,select{width:100%;border:1px solid var(--line);border-radius:8px;padding:11px;background:white}
+    .drop{border:1px dashed #aaa;border-radius:10px;padding:25px;text-align:center;background:#f8f8f6}.preview{max-height:220px;max-width:100%;display:none;margin:10px auto}
+    .toast{position:fixed;right:20px;bottom:20px;background:#181818;color:white;padding:12px 16px;border-radius:8px;opacity:0;transform:translateY(10px);transition:.2s;z-index:30}.toast.show{opacity:1;transform:none}
+    .outfit-maker{display:grid;grid-template-columns:1fr 1fr;gap:24px}.controls{background:white;border:1px solid var(--line);border-radius:12px;padding:22px}.outfit-result{background:#e5e3dc;border-radius:12px;min-height:480px;display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:12px}
+    .outfit-item{background:white;border-radius:8px;display:grid;place-items:center;overflow:hidden}.outfit-item img{width:100%;height:100%;object-fit:cover}.placeholder{color:#777;text-align:center;padding:20px}
+    .social-layout{display:grid;grid-template-columns:minmax(0,680px) 300px;gap:28px}.stories{display:flex;gap:12px;margin-bottom:18px}.story{width:78px;text-align:center;font-size:12px}.story-ring{height:78px;border-radius:50%;border:2px solid #1b1b1b;padding:3px;background:linear-gradient(135deg,#ddd,#777)}
+    .post{background:white;border:1px solid var(--line);border-radius:12px;margin-bottom:18px}.post-head{display:flex;gap:10px;align-items:center;padding:12px}.post-media{height:430px;background:linear-gradient(135deg,#c9c5bc,#77716a)}.post-actions{display:flex;justify-content:space-between;padding:12px}.post-copy{padding:0 12px 14px}
+    .side-box{background:white;border:1px solid var(--line);border-radius:12px;padding:16px;height:max-content}.person{display:flex;align-items:center;gap:10px;margin:13px 0}.person .avatar{width:34px;height:34px}.person button{margin-left:auto}
+    .profile-head{background:white;border:1px solid var(--line);border-radius:12px;padding:28px;display:flex;gap:22px;align-items:center}.profile-head .avatar{width:90px;height:90px;font-size:30px}.profile-stats{display:flex;gap:22px;margin-left:auto}
+    .settings{max-width:650px;background:white;border:1px solid var(--line);border-radius:12px;padding:24px}.setting-row{display:flex;justify-content:space-between;align-items:center;padding:15px 0;border-bottom:1px solid var(--line)} 
+    .mobile-nav{display:none}
+    @media(max-width:1000px){.grid{grid-template-columns:repeat(3,1fr)}.social-layout{grid-template-columns:1fr}.side-box{display:none}}
+    @media(max-width:760px){.app{display:block}aside{display:none}main{padding:22px 16px 85px}.topbar h1{font-size:29px}.grid{grid-template-columns:repeat(2,1fr)}.card-media{height:220px}.hero{grid-template-columns:1fr;padding:26px}.hero h2{font-size:36px}.hero-art{display:none}.outfit-maker{grid-template-columns:1fr}.outfit-result{min-height:380px}.mobile-nav{display:flex;position:fixed;z-index:10;bottom:0;left:0;right:0;background:white;border-top:1px solid var(--line);justify-content:space-around;padding:8px}.mobile-nav button{border:0;background:none;font-size:11px}.profile-stats{display:none}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="brand">your style<span>AI wardrobe</span></div>
+    <nav>
+      <button class="active" data-view="home">Home</button><button data-view="wardrobe">Wardrobe</button><button data-view="outfits">AI outfits</button>
+      <button data-view="social">Social</button><button data-view="profile">Profile</button><button data-view="saved">Saved</button><button data-view="settings">Settings</button>
+    </nav>
+    <div class="profile-mini"><div class="avatar">YS</div><div><b>your style</b><div class="muted">Demo account</div></div></div>
+  </aside>
+  <main>
+    <div class="topbar"><h1 id="pageTitle">Home</h1><div class="top-actions"><button class="icon-btn" id="addTop">+ Add item</button><button class="icon-btn" id="createPost">New post</button></div></div>
+    <section id="home" class="view active">
+      <div class="hero"><div><h2>Your wardrobe,<br>reimagined.</h2><p>Build combinations around your style, mood and plans — all in one private closet.</p><button class="primary" data-go="outfits">Create an outfit</button></div><div class="hero-art"></div></div>
+      <div class="section-head"><h2>Recent pieces</h2><button class="secondary" data-go="wardrobe">View wardrobe</button></div><div class="grid" id="homePieces"></div>
+    </section>
+    <section id="wardrobe" class="view">
+      <div class="section-head"><h2>Your pieces</h2><button class="primary" id="addWardrobe">+ Add piece</button></div><div class="grid" id="wardrobeGrid"></div>
+    </section>
+    <section id="outfits" class="view">
+      <div class="outfit-maker">
+        <div class="controls"><h2 style="font-family:Georgia;font-weight:400">Create an outfit</h2>
+          <div class="form-grid"><label>Occasion<select id="occasion"><option>Everyday</option><option>Work</option><option>Evening</option><option>Weekend</option></select></label>
+          <label>Mood<select id="mood"><option>Minimal</option><option>Elegant</option><option>Casual</option><option>Bold</option></select></label>
+          <label>Style preference<textarea id="stylePref" rows="3" placeholder="Neutral colors, relaxed fit..."></textarea></label><button class="primary" id="generateOutfit">Generate outfit</button></div>
+        </div>
+        <div class="outfit-result" id="outfitResult"><div class="placeholder" style="grid-column:1/-1;align-self:center">Choose your preferences and generate a demo outfit.</div></div>
+      </div>
+    </section>
+    <section id="social" class="view">
+      <div class="social-layout"><div><div class="stories" id="stories"></div><div id="posts"></div></div><aside style="position:static;height:auto;border:0;background:none;padding:0" class="side-box"><b>Suggested for you</b><div id="suggested"></div></aside></div>
+    </section>
+    <section id="profile" class="view">
+      <div class="profile-head"><div class="avatar" style="background:#222;color:white">YS</div><div><h2 style="font-family:Georgia;font-weight:400;margin:0">your style</h2><div class="muted">@yourstyle · Fashion enthusiast</div></div><div class="profile-stats"><div><b id="profilePosts">3</b><div class="muted">posts</div></div><div><b id="profileFollowers">284</b><div class="muted">followers</div></div></div></div>
+      <div class="section-head"><h2>Looks</h2></div><div class="grid" id="profileGrid"></div>
+    </section>
+    <section id="saved" class="view"><div class="section-head"><h2>Saved looks</h2></div><div class="grid" id="savedGrid"></div></section>
+    <section id="settings" class="view"><div class="settings"><h2 style="font-family:Georgia;font-weight:400">Preferences</h2><div class="setting-row"><span>Dark mode</span><input type="checkbox" id="darkToggle" style="width:auto"></div><div class="setting-row"><span>Private wardrobe</span><input type="checkbox" checked style="width:auto"></div><div class="setting-row"><span>AI recommendations</span><input type="checkbox" checked style="width:auto"></div><button class="primary" id="clearData">Reset demo data</button></div></section>
+  </main>
+</div>
+<nav class="mobile-nav"><button data-view="home">Home</button><button data-view="wardrobe">Wardrobe</button><button data-view="outfits">AI</button><button data-view="social">Social</button></nav>
+<div class="modal-backdrop" id="itemModal"><div class="modal"><h2>Add a wardrobe piece</h2><div class="form-grid"><label>Photo<div class="drop" id="drop">Choose a photo<input id="itemFile" type="file" accept="image/*" style="margin-top:12px"></div><img class="preview" id="itemPreview"></label><label>Name<input id="itemName" placeholder="Oversized wool coat"></label><label>Category<select id="itemCategory"><option>Outerwear</option><option>Tops</option><option>Bottoms</option><option>Dresses</option><option>Shoes</option><option>Accessories</option></select></label><label>Color<input id="itemColor" placeholder="Black"></label><div><button class="primary" id="saveItem">Save piece</button> <button class="secondary" data-close>Cancel</button></div></div></div></div>
+<div class="modal-backdrop" id="postModal"><div class="modal"><h2>Create a post or story</h2><div class="form-grid"><label>Photo<input id="postFile" type="file" accept="image/*"></label><label>Caption<textarea id="postCaption" rows="3" placeholder="Today's look..."></textarea></label><label>Type<select id="postType"><option>Post</option><option>Story</option></select></label><div><button class="primary" id="savePost">Publish demo</button> <button class="secondary" data-close>Cancel</button></div></div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const defaults=[
+  {id:'d1',name:'Wool coat',category:'Outerwear',color:'Camel',image:'',type:'placeholder'},
+  {id:'d2',name:'Silk blouse',category:'Tops',color:'Ivory',image:'',type:'placeholder'},
+  {id:'d3',name:'Wide-leg trousers',category:'Bottoms',color:'Black',image:'',type:'placeholder'},
+  {id:'d4',name:'Leather loafers',category:'Shoes',color:'Brown',image:'',type:'placeholder'}
+];
+let pieces=JSON.parse(localStorage.getItem('ys-pieces')||'null')||defaults;
+let posts=JSON.parse(localStorage.getItem('ys-posts')||'null')||[
+  {id:'p1',caption:'Soft tailoring for the first cool days.',author:'Mara Studio',likes:128,saved:false,image:''},
+  {id:'p2',caption:'Monochrome, but make it interesting.',author:'Noa Style',likes:94,saved:false,image:''}
+];
+const placeholder=(name,sub='#c9c5bc')=>`<div style="height:100%;display:grid;place-items:center;background:linear-gradient(145deg,${sub},#eeece6);color:#777;text-align:center;padding:20px"><div><div style="font-family:Georgia;font-size:25px;color:#333">${name}</div><small>Upload a photo</small></div></div>`;
+function imageHTML(item){return item.image?`<img src="${item.image}" alt="${item.name||''}">`:placeholder(item.name||item.category);}
+function persist(){localStorage.setItem('ys-pieces',JSON.stringify(pieces));localStorage.setItem('ys-posts',JSON.stringify(posts))}
+function renderPieces(){ 
+  const card=p=>`<div class="card"><div class="card-media">${imageHTML(p)}</div><div class="card-body"><div class="card-title">${escapeHTML(p.name)}</div><span class="tag">${escapeHTML(p.category)}</span><span class="tag">${escapeHTML(p.color||'')}</span></div></div>`;
+  $('#wardrobeGrid').innerHTML=pieces.length?pieces.map(card).join(''):`<div class="empty">Your wardrobe is empty. Add your first piece.</div>`;
+  $('#homePieces').innerHTML=pieces.slice(0,4).map(card).join('');
+}
+function escapeHTML(v){const d=document.createElement('div');d.textContent=v||'';return d.innerHTML}
+function showView(name){$$('.view').forEach(v=>v.classList.remove('active'));$('#'+name).classList.add('active');$$('nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===name));$('#pageTitle').textContent=name==='outfits'?'AI outfits':name[0].toUpperCase()+name.slice(1)}
+$$('nav button').forEach(b=>b.onclick=()=>showView(b.dataset.view));$$('[data-go]').forEach(b=>b.onclick=()=>showView(b.dataset.go));
+function openModal(id){$('#'+id).classList.add('open')} function closeModals(){$$('.modal-backdrop').forEach(m=>m.classList.remove('open'))}
+$$('[data-close]').forEach(b=>b.onclick=closeModals);$('#addTop').onclick=$('#addWardrobe').onclick=()=>openModal('itemModal');$('#createPost').onclick=()=>openModal('postModal');
+$$('.modal-backdrop').forEach(m=>m.onclick=e=>{if(e.target===m)closeModals()});
+function readFile(input,cb){const f=input.files[0];if(!f)return;const r=new FileReader();r.onload=()=>cb(r.result);r.readAsDataURL(f)}
+$('#itemFile').onchange=e=>readFile(e.target,r=>{$('#itemPreview').src=r;$('#itemPreview').style.display='block'});
+$('#saveItem').onclick=()=>{readFile($('#itemFile'),img=>addPiece(img));if(!$('#itemFile').files[0])addPiece('')};
+function addPiece(img){pieces.unshift({id:'p'+Date.now(),name:$('#itemName').value||'Untitled piece',category:$('#itemCategory').value,color:$('#itemColor').value||'N/A',image:img});persist();renderPieces();closeModals();toast('Piece added to wardrobe');$('#itemName').value='';$('#itemColor').value='';$('#itemPreview').style.display='none'}
+function toast(t){$('#toast').textContent=t;$('#toast').classList.add('show');setTimeout(()=>$('#toast').classList.remove('show'),2200)}
+$('#generateOutfit').onclick=()=>{if(!pieces.length){$('#outfitResult').innerHTML='<div class="placeholder" style="grid-column:1/-1;align-self:center">Add pieces to your wardrobe first.</div>';return}
+  const cats=['Outerwear','Tops','Bottoms','Shoes'];const chosen=cats.map(c=>pieces.find(p=>p.category===c)||pieces[Math.floor(Math.random()*pieces.length)]);
+  $('#outfitResult').innerHTML=chosen.map(p=>`<div class="outfit-item">${imageHTML(p)}<small style="position:absolute">${escapeHTML(p.name)}</small></div>`).join('');
+  toast('Demo outfit generated');
+};
+function renderSocial(){
+  $('#stories').innerHTML=['Mara','Noa','Jules','Iris'].map((n,i)=>`<div class="story"><div class="story-ring" style="background:linear-gradient(${i*35}deg,#ddd,#777)"></div>${n}</div>`).join('');
+  $('#posts').innerHTML=posts.map(p=>`<article class="post"><div class="post-head"><div class="avatar">${(p.author||'YS')[0]}</div><b>${escapeHTML(p.author||'you')}</b></div><div class="post-media">${p.image?`<img src="${p.image}" style="width:100%;height:100%;object-fit:cover">`:''}</div><div class="post-actions"><span><button class="secondary like" data-id="${p.id}">♡ Like</button> <button class="secondary">Comment</button></span><button class="secondary save-post" data-id="${p.id}">${p.saved?'Saved':'Save'}</button></div><div class="post-copy"><b>${p.likes||0} likes</b><br>${escapeHTML(p.caption)}</div></article>`).join('');
+  $$('.like').forEach(b=>b.onclick=()=>{b.textContent=b.textContent.includes('♡')?'♥ Liked':'♡ Like';toast('Like updated')});
+  $$('.save-post').forEach(b=>b.onclick=()=>{const p=posts.find(x=>x.id===b.dataset.id);p.saved=!p.saved;b.textContent=p.saved?'Saved':'Save';persist();renderSaved();toast(p.saved?'Saved to bookmarks':'Removed from bookmarks')});
+  $('#suggested').innerHTML=['Mara Studio','Iris Archive','Noa Style'].map(n=>`<div class="person"><div class="avatar">${n[0]}</div><b>${n}</b><button class="secondary follow">Follow</button></div>`).join('');
+  $$('.follow').forEach(b=>b.onclick=()=>{b.textContent=b.textContent==='Follow'?'Following':'Follow'});
+}
+function renderSaved(){const saved=posts.filter(p=>p.saved);$('#savedGrid').innerHTML=saved.length?saved.map(p=>`<div class="card"><div class="card-media">${p.image?`<img src="${p.image}">`:placeholder('Saved look')}</div><div class="card-body"><b>${escapeHTML(p.author||'you')}</b><div class="muted">${escapeHTML(p.caption)}</div></div></div>`).join(''):'<div class="empty">No saved looks yet.</div>';$('#profileGrid').innerHTML=$('#savedGrid').innerHTML}
+$('#savePost').onclick=()=>{const file=$('#postFile').files[0];if(!file){posts.unshift({id:'p'+Date.now(),caption:$('#postCaption').value||'New look',author:'you',likes:0,image:''});finishPost()}else{const r=new FileReader();r.onload=()=>{posts.unshift({id:'p'+Date.now(),caption:$('#postCaption').value||'New look',author:'you',likes:0,image:r.result});finishPost()};r.readAsDataURL(file)}};
+function finishPost(){persist();renderSocial();renderSaved();closeModals();toast($('#postType').value==='Story'?'Story published in demo':'Post published in demo');$('#postCaption').value='';}
+$('#darkToggle').onchange=e=>{document.documentElement.style.filter=e.target.checked?'invert(.08)':''};
+$('#clearData').onclick=()=>{localStorage.removeItem('ys-pieces');localStorage.removeItem('ys-posts');pieces=defaults;posts=[];persist();renderPieces();renderSocial();renderSaved();toast('Demo data reset')};
+renderPieces();renderSocial();renderSaved();
+</script>
+</body>
+</html>
